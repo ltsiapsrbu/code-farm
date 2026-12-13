@@ -1,0 +1,111 @@
+"""levels_en.py - Teks level dan misi dalam bahasa Inggris (logika dan target uang ada di levels.py)."""
+
+BEBAS = """from farm import *
+
+# Free mode! Collect money until the dream comes true.
+# Write your own code below.
+
+"""
+CLUE_BEBAS = [
+    "Plant the crop that sells for the most, then tend it every day with a for loop.",
+    "Use fertilize(plot) to get 1.5 times the harvest.",
+    "Group several steps into one function (def) to keep your code short.",
+]
+H = "from farm import *\n"
+
+TEKS = [
+    dict(nama="Beginner Farm", impian="Harvest Wheelbarrow", kode_bebas=BEBAS, clue_bebas=CLUE_BEBAS, misi=[
+        dict(judul="Open land", uraian="Fill in the blank to open land on plot number 1.",
+             kode=H + "\n# Mission 1: open land on plot number 1\n___(1)\n",
+             gagal="Plot 1 is still closed.",
+             clues=["The function that opens land starts with 'open'.",
+                    "The name has two words joined by an underscore (_).",
+                    "The answer: open_land"],
+             solusi=H + "open_land(1)\n"),
+        dict(judul="Plant carrots", uraian="Open and plant plots 1, 2, and 3 with carrots using a for loop.",
+             kode=H + '\nplots = [1, 2, 3]\n\n# open and plant every plot with carrots\nfor p in ___:\n    open_land(p)\n    ___(p, "carrot")\n',
+             gagal="Not all plots (1, 2, 3) have carrots yet.",
+             clues=["The part after 'in' is the collection to loop over. Look at the line plots = [...].",
+                    "The planting function takes two inputs: the plot number and the crop name.",
+                    "The answer: plots and plant"],
+             solusi=H + 'plots = [1, 2, 3]\nfor p in plots:\n    open_land(p)\n    plant(p, "carrot")\n'),
+        dict(judul="Water and wait", uraian="Carrots need 2 days. Water every plot each day, then wait.",
+             kode=H + "\nplots = [1, 2, 3]\n\n# carrots need 2 days: water every plot each day\nfor day in range(___):\n    for p in plots:\n        ___(p)\n    wait(1)\n",
+             gagal="The carrots are not ready yet. Make sure you water them every day for 2 days.",
+             clues=["range(n) repeats n times. How many days do carrots take to grow?",
+                    "The function that gives water starts with 'w'.",
+                    "The answer: 2 and water"],
+             solusi=H + "plots = [1, 2, 3]\nfor day in range(2):\n    for p in plots:\n        water(p)\n    wait(1)\n"),
+        dict(judul="Harvest and sell", uraian="Harvest every plot, then sell all the carrots.",
+             kode=H + '\nplots = [1, 2, 3]\n\n# harvest every plot, then sell the results\nfor p in plots:\n    ___(p)\n\n___("carrot")\n',
+             gagal="The harvest has not been sold yet. Sell the carrots with sell(...).",
+             clues=["Harvesting and selling each have their own function.",
+                    "The harvest function starts with 'har', the sell function starts with 'sel'.",
+                    "The answer: harvest and sell"],
+             solusi=H + 'plots = [1, 2, 3]\nfor p in plots:\n    harvest(p)\nsell("carrot")\n'),
+    ]),
+
+
+    dict(nama="Growing Farm", impian="Small Greenhouse", kode_bebas=BEBAS, clue_bebas=CLUE_BEBAS, misi=[
+        dict(judul="Cabbage field", uraian="Write code to open plots 4 and 5, then plant cabbage in both.",
+             kode=H + "\n# Mission 1: open plots 4 and 5, then plant cabbage in both.\n# Write your own code below.\n\n",
+             gagal="Plots 4 and 5 do not have cabbage yet.",
+             clues=["You need a loop for two plots: [4, 5].",
+                    "The order is: open_land first, then plant.",
+                    'for p in [4, 5]: then call open_land(p) and plant(p, "cabbage")'],
+             solusi=H + 'for p in [4, 5]:\n    open_land(p)\n    plant(p, "cabbage")\n'),
+        dict(judul="Cow barn", uraian="Build a cow barn with 2 cows, then feed them today.",
+             kode=H + "\n# Mission 2: build a cow barn (2 cows), then feed the cows.\n# Write your own code below.\n\n",
+             gagal="The cow barn does not exist yet, or the cows have not been fed.",
+             clues=["There are special functions for building a barn and feeding animals.",
+                    "build_barn(type, amount) then feed(type).",
+                    'build_barn("cow", 2) then feed("cow")'],
+             solusi=H + 'build_barn("cow", 2)\nfeed("cow")\n'),
+        dict(judul="Tend the farm", uraian="Plant cabbage on plots 1-3. For 3 days water every plot and feed the cows. Then harvest everything.",
+             kode=H + "\n# Mission 3: plant cabbage on plots 1 to 3.\n# For 3 days: water every plot (1-5), feed the cows, then wait 1 day.\n# After that, harvest every plot and the milk from the cow barn.\n\n",
+             gagal="The harvest is incomplete: you need 25 cabbage and at least 1 milk.",
+             clues=["Use plot_list() to get every plot number at once.",
+                    "Structure: for day in range(3): then inside it for p in plots: water(p).",
+                    'Don\'t forget harvest("cow") to collect milk from the barn.'],
+             solusi=H + 'plots = plot_list()\nfor p in [1, 2, 3]:\n    plant(p, "cabbage")\nfor day in range(3):\n    for p in plots:\n        water(p)\n    feed("cow")\n    wait(1)\nfor p in plots:\n    harvest(p)\nharvest("cow")\n'),
+        dict(judul="Sell everything", uraian="Sell all crops and all livestock products.",
+             kode=H + "\n# Mission 4: sell all crops and all livestock products.\n# Write your own code below.\n\n",
+             gagal="Not all crops and livestock products are sold yet.",
+             clues=["There is a function that sells all crops at once.",
+                    "Livestock products (milk, wool, eggs) are sold with a different function.",
+                    "sell_crops() and sell_livestock()"],
+             solusi=H + "sell_crops()\nsell_livestock()\n"),
+    ]),
+
+
+    dict(nama="Big Farm", impian="Mini Tractor", kode_bebas=BEBAS, clue_bebas=CLUE_BEBAS, misi=[
+        dict(judul="Harvest beets", uraian="This code has 2 bugs. Find and fix them so the beets get harvested.",
+             kode=H + '\nplots = [1, 2, 3]\n\nfor p in plots:\n    plant(p, "beet")\n\nfor day in range(3):\n    for p in plots:\n        water(p)\n    wait(1)\n\nfor i in range(4):\n    harvest(plots[i])\n',
+             gagal="Not all beets are harvested (you need 12).",
+             clues=["Read the first error message. Which line does it mention?",
+                    "Bug 1: the 'for' line is missing something at the end. Bug 2: there are only 3 plots.",
+                    "Add ':' on line 5 and change range(4) to range(3)."],
+             solusi=H + 'plots = [1, 2, 3]\nfor p in plots:\n    plant(p, "beet")\nfor day in range(3):\n    for p in plots:\n        water(p)\n    wait(1)\nfor i in range(3):\n    harvest(plots[i])\n'),
+        dict(judul="Wilted pumpkins", uraian="There is no syntax error, but the pumpkins wilted. Find the logic bug.",
+             kode=H + '\nplots = [1, 2, 3, 4]\n\nfor p in plots:\n    plant(p, "pumpkin")\n\nfor day in range(4):\n    for p in plots:\n        print("checking plot", p)\n    water(p)\n    wait(1)\n\nfor p in plots:\n    harvest(p)\n',
+             gagal="Not all pumpkins are harvested (you need 12).",
+             clues=["Look at the 'wilted' messages in the console. Which plots wilted?",
+                    "Only one plot gets water each day. Look at the position (indentation) of water(p).",
+                    "Move water(p) so it is inside for p in plots."],
+             solusi=H + 'plots = [1, 2, 3, 4]\nfor p in plots:\n    plant(p, "pumpkin")\nfor day in range(4):\n    for p in plots:\n        water(p)\n    wait(1)\nfor p in plots:\n    harvest(p)\n'),
+        dict(judul="Chicken farm", uraian="Build a chicken barn, harvest eggs, then sell them. There are 2 bugs in the code.",
+             kode=H + '\nbuild_barn("chicken", 3)\n\nfor day in range(2):\n    feed("chicken")\n    wait(1)\n\nharvest("Chicken")\nsell("egg", "all")\n',
+             gagal="The eggs are not sold yet (you need at least Rp 150,000).",
+             clues=["Watch upper and lower case. Animal names must be written exactly as the rules say.",
+                    "Bug 2: the amount to sell must be a number, not text.",
+                    'Change "Chicken" to "chicken", then use sell("egg") without an amount.'],
+             solusi=H + 'build_barn("chicken", 3)\nfor day in range(2):\n    feed("chicken")\n    wait(1)\nharvest("chicken")\nsell("egg")\n'),
+        dict(judul="Automatic farm", uraian="The tend() function is used on 8 plots. Fix 2 bugs, then sell all the harvest.",
+             kode=H + '\ndef tend(plot_numbers):\n    for p in plot_numbers:\n        if get_plot_status(p) = "empty":\n            plant(p, "beet")\n        water(p)\n\nplots = plot_list()\nfor p in plots:\n    open_land(p)\n\nfor day in range(4):\n    tend(plotss)\n    wait(1)\n\nfor p in plots:\n    if get_plot_status(p) == "ready":\n        harvest(p)\n\nsell_crops()\n',
+             gagal="Sales are not high enough (you need at least Rp 900,000 from this mission).",
+             clues=["The first error points at line 5. Compare '=' and '=='.",
+                    "After that, check the spelling of the list name passed to tend().",
+                    "Change '=' to '==' on line 5, and plotss to plots."],
+             solusi=H + 'def tend(plot_numbers):\n    for p in plot_numbers:\n        if get_plot_status(p) == "empty":\n            plant(p, "beet")\n        water(p)\nplots = plot_list()\nfor p in plots:\n    open_land(p)\nfor day in range(4):\n    tend(plots)\n    wait(1)\nfor p in plots:\n    if get_plot_status(p) == "ready":\n        harvest(p)\nsell_crops()\n'),
+    ]),
+]
