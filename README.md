@@ -80,7 +80,7 @@ All dialogue scripts are stored in `percakapan.py` and `percakapan_en.py`, makin
 
 | Level | Dream Owner | Coding Mode | Money Goal | Escalating Rules |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 Starter Farm | Nayla (Harvest Cart) | Fill in the blanks (`___`) | Rp 2,000,000 | 3 plots, crops never wilt |
+| 1 Starter Farm | Nayla (Harvest Wheelbarrow) | Fill in the blanks (`___`) | Rp 2,000,000 | 3 plots, crops never wilt |
 | 2 Growing Farm | Letisia (Small Greenhouse) | Write code from scratch | Rp 5,000,000 | 5 plots + cow/sheep barns, crops wilt if unwatered for 3 days |
 | 3 Grand Farm | Polin (Mini Tractor) | Debug broken code | Rp 10,000,000 | 8 plots + chicken coop, crops wilt in 2 days, hungry animals reset production |
 
